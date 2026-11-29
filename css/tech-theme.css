@@ -12,7 +12,8 @@
 
 /* ==================== 💻 HERO SECTION ==================== */
 #hero-tech-sec {
-  padding-top: 80px; /* Compensa la barra fija sin crear espacio muerto */
+  padding-top: 92px; /* Compensa la barra fija sin crear espacio muerto */
+  padding-bottom: 24px;
 }
 
 .hero-tech {
@@ -20,9 +21,9 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-lg);
-  min-height: calc(100vh - 80px);
+  min-height: auto;
   margin-top: 0;
-  padding: 20px 0;
+  padding: 24px 0 12px 0;
 }
 
 .hero-tech-content {
