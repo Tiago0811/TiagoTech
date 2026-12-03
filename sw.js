@@ -3,7 +3,7 @@
  * Brinda carga ultra-rápida, aceleración en caché y funcionamiento offline para TiagoTech
  */
 
-const CACHE_NAME = 'tiagotech-v20261125-menu';
+const CACHE_NAME = 'tiagotech-v20261203-spacing';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

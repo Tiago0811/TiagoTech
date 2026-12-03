@@ -877,7 +877,7 @@
 
 /* ==================== 🛡️ FRANJA DE CONFIANZA Y GARANTÍAS ==================== */
 .trust-strip {
-  margin: var(--spacing-lg) 0;
+  margin: 22px 0;
   padding: var(--spacing-md);
   border-radius: var(--border-radius-md);
   background: rgba(10, 15, 26, 0.6);
@@ -921,7 +921,7 @@
 /* ==================== 💳 MÉTODOS DE PAGO ACEPTADOS ==================== */
 .payment-methods-box {
   text-align: center;
-  margin: var(--spacing-md) 0;
+  margin: 20px 0;
   padding: var(--spacing-md);
   border-radius: var(--border-radius-md);
   background: rgba(255, 255, 255, 0.02);
@@ -973,7 +973,7 @@
   border-radius: var(--border-radius-md);
   padding: var(--spacing-md);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), var(--glow-shadow);
-  margin: var(--spacing-lg) auto;
+  margin: 14px auto;
   max-width: 750px;
 }
 
@@ -1761,7 +1761,7 @@
   align-items: center;
   gap: var(--spacing-lg);
   text-align: left;
-  padding: var(--spacing-sm) 0 var(--spacing-md) 0;
+  padding: 6px 0 10px 0;
 }
 
 .system-hero-content {
