@@ -3,16 +3,16 @@
  * Brinda carga ultra-rápida, aceleración en caché y funcionamiento offline para TiagoTech
  */
 
-const CACHE_NAME = 'tiagotech-v20261206-perf';
+const CACHE_NAME = 'tiagotech-v20261207-precios';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/css/variables.min.css?v=20261206-perf',
   '/css/main.min.css?v=20261206-perf',
-  '/css/tech-theme.min.css?v=20261206-perf',
+  '/css/tech-theme.min.css?v=20261207-precios',
   '/js/canvas-bg.min.js?v=20261206-perf',
   '/js/animations.min.js?v=20261206-perf',
-  '/js/app.min.js?v=20261206-perf',
+  '/js/app.min.js?v=20261207-precios',
   '/manifest.json',
   '/assets/img/favicon.png',
   '/assets/img/tiagotech-symbol.png',

@@ -204,6 +204,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Selección automática de plan en páginas de sistemas individuales
+  document.querySelectorAll('.plan-btn[data-plan]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const selectedPlan = btn.getAttribute('data-plan');
+      const formPlan = document.getElementById('form-plan');
+      const formMsg = document.getElementById('form-msg');
+      if (formPlan && selectedPlan) {
+        formPlan.value = selectedPlan;
+      }
+      if (formMsg && selectedPlan) {
+        setTimeout(() => {
+          if (!formMsg.value.trim()) {
+            formMsg.value = `¡Hola Tiago! Estoy interesado en el plan [ ${selectedPlan} ] y me gustaría activarlo para mi negocio.`;
+          }
+        }, 0);
+      }
+    });
+  });
+
   // ==================== 📨 WEB3FORMS AJAX SUBMISSION & SUCCESS FLOW ====================
   const contactForm = document.getElementById('contact-form');
   const contactSuccessCard = document.getElementById('contact-form-success');

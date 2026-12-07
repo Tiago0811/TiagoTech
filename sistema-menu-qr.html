@@ -36,7 +36,7 @@
   <!-- Core & Shared Styles -->
   <link rel="stylesheet" href="css/variables.min.css?v=20261206-perf">
   <link rel="stylesheet" href="css/main.min.css?v=20261206-perf">
-  <link rel="stylesheet" href="css/tech-theme.min.css?v=20261206-perf">
+  <link rel="stylesheet" href="css/tech-theme.min.css?v=20261207-precios">
 
   <style>
     .back-btn {
@@ -328,25 +328,84 @@
          💰 PRECIOS Y PLAN
          ========================================================================== -->
     <section id="precios" style="padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.08);">
-      <h2 class="section-title">Plan de <span>Implementación SaaS</span></h2>
-      <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: -14px auto 24px auto; font-size: 15px;">
-        Digitaliza la carta de tu local a un costo accesible para cualquier negocio gastronómico.
+      <h2 class="section-title">Planes y <span>Precios SaaS</span></h2>
+      <p style="text-align: center; color: var(--text-secondary); max-width: 620px; margin: -14px auto 18px auto; font-size: 15px;">
+        Digitaliza la carta de tu restaurante o local gastronómico sin comisiones por pedido.
       </p>
+      <div class="tt-pricing-demo-bar">
+        <a href="https://menu.tiagotechapp.com/demo" target="_blank" rel="noopener noreferrer" class="btn btn-outline">🚀 Probar Demo en Vivo</a>
+      </div>
 
-      <div class="modal-pricing-grid single-plan">
-        <div class="glass-card modal-price-card featured" style="text-align: center;">
-          <div class="m-badge">PLAN CLOUD GASTRONOMÍA</div>
-          <h4>Suscripción SaaS a Medida</h4>
-          <div class="m-price" style="font-size: 20px; font-weight: 700; color: var(--accent-primary); margin: 12px 0;">Plan a la Medida</div>
-          <p style="margin: 15px 0; font-size: 13px;">
-            Incluye alojamiento en la nube de alta velocidad, generación de código QR listo para imprimir en acrílicos o stickers de mesa, platos y fotos ilimitadas, pedidos directos a tu WhatsApp y soporte técnico continuo.
-          </p>
-          <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px;">
-            <a href="https://menu.tiagotechapp.com/demo" target="_blank" rel="noopener noreferrer" class="btn btn-outline">🚀 Probar Demo en Vivo</a>
-            <a href="#contacto" class="btn plan-btn" data-plan="Menú Digital QR">Contratar por Formulario</a>
-            <a href="https://wa.me/584247046941?text=%C2%A1Hola%20Tiago!%20Deseo%20activar%20el%20Men%C3%BA%20Digital%20QR%20para%20mi%20restaurante." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-              <img src="assets/img/whatsapp.svg" alt="WhatsApp" class="btn-whatsapp-icon" width="20" height="20"> Activar por WhatsApp
+      <div class="tt-pricing-grid">
+        <!-- Plan 1: Solo QR Informativo -->
+        <div class="glass-card tt-price-card">
+          <div>
+            <span class="tt-price-tag">📱 CARTA DIGITAL</span>
+            <h4>Solo Menú QR</h4>
+            <div class="tt-price-amount">
+              <span class="tt-price-num">$12 – $15</span>
+              <span class="tt-price-period">/ mes</span>
+            </div>
+            <div class="tt-price-note">Setup $0 • Ideal si solo muestras tu carta</div>
+            <ul class="tt-price-list">
+              <li>✅ Carta digital interactiva con tus categorías</li>
+              <li>✅ Fotos y descripciones ilimitadas</li>
+              <li>✅ Tasa BCV y precios en $ / Bs al día</li>
+              <li>✅ Código QR listo para imprimir en mesas</li>
+            </ul>
+          </div>
+          <div class="tt-price-actions">
+            <a href="#contacto" class="btn btn-outline plan-btn" data-plan="Menú Digital QR — Solo Informativo ($12 - $15/mes)">Contratar Solo QR</a>
+          </div>
+        </div>
+
+        <!-- Plan 2: Menú QR + Pedidos WhatsApp -->
+        <div class="glass-card tt-price-card featured">
+          <div>
+            <span class="tt-price-tag">🔥 LANZAMIENTO COMPLETO</span>
+            <h4>Menú QR + WhatsApp</h4>
+            <div class="tt-price-amount">
+              <span class="tt-price-num">$18</span>
+              <span class="tt-price-period">/ mes</span>
+              <span class="tt-price-old">$25/mes</span>
+            </div>
+            <div class="tt-price-note" style="color: #FBBF24;">Regular $22 – $25/mes • Setup $0 (o $35–$50 si subimos tu menú)</div>
+            <ul class="tt-price-list">
+              <li>✅ <strong>Pedidos directos a tu WhatsApp</strong></li>
+              <li>✅ Tasa BCV automática + Delivery por zonas</li>
+              <li>✅ Platos, extras y modificadores ilimitados</li>
+              <li>✅ <strong>0% comisiones</strong> sobre tus ventas</li>
+              <li>✅ Soporte técnico continuo 1 a 1</li>
+            </ul>
+          </div>
+          <div class="tt-price-actions">
+            <a href="https://wa.me/584247046941?text=%C2%A1Hola%20Tiago!%20Deseo%20activar%20el%20Men%C3%BA%20Digital%20QR%20%2B%20Pedidos%20WhatsApp%20(%2418%2Fmes%20lanzamiento)." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+              <img src="assets/img/whatsapp.svg" alt="WhatsApp" class="btn-whatsapp-icon" width="20" height="20"> Activar Oferta $18/mes
             </a>
+            <a href="#contacto" class="btn btn-outline plan-btn" data-plan="Menú Digital QR + Pedidos WhatsApp ($18/mes Lanzamiento)">Contratar por Formulario</a>
+          </div>
+        </div>
+
+        <!-- Plan 3: Plan Anual -->
+        <div class="glass-card tt-price-card gold">
+          <div>
+            <span class="tt-price-tag">🏆 MÁXIMO AHORRO</span>
+            <h4>Plan Anual Completo</h4>
+            <div class="tt-price-amount">
+              <span class="tt-price-num">$220 – $250</span>
+              <span class="tt-price-period">/ año</span>
+              <span class="tt-price-old">$300/año</span>
+            </div>
+            <div class="tt-price-note" style="color: #4ADE80;">Ahorra 2 meses al año • Tarifa congelada</div>
+            <ul class="tt-price-list">
+              <li>✅ <strong>12 meses completos</strong> todo incluido</li>
+              <li>✅ Diseño QR en alta resolución para acrílicos</li>
+              <li>✅ Actualizaciones futuras incluidas</li>
+              <li>✅ Atención VIP directa por WhatsApp</li>
+            </ul>
+          </div>
+          <div class="tt-price-actions">
+            <a href="#contacto" class="btn btn-outline plan-btn" data-plan="Menú Digital QR — Plan Anual ($220 - $250/año)" style="border-color: rgba(245, 158, 11, 0.55); color: #FBBF24;">Solicitar Plan Anual</a>
           </div>
         </div>
       </div>
@@ -514,7 +573,7 @@
 
   <!-- Scripts -->
   <script src="js/canvas-bg.min.js?v=20261206-perf" defer></script>
-  <script src="js/app.min.js?v=20261206-perf" defer></script>
+  <script src="js/app.min.js?v=20261207-precios" defer></script>
   
   <script>
     document.addEventListener('DOMContentLoaded', () => {
