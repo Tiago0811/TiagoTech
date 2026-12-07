@@ -3,27 +3,22 @@
  * Brinda carga ultra-rápida, aceleración en caché y funcionamiento offline para TiagoTech
  */
 
-const CACHE_NAME = 'tiagotech-v20261203-spacing';
+const CACHE_NAME = 'tiagotech-v20261206-perf';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/cuadracaja.html',
-  '/pagar.html',
-  '/t-bot.html',
-  '/sistema-telegram-bot.html',
-  '/sobre-nosotros.html',
-  '/css/variables.css',
-  '/css/main.css',
-  '/css/tech-theme.css',
-  '/js/canvas-bg.js',
-  '/js/animations.js',
-  '/js/app.js',
+  '/css/variables.min.css?v=20261206-perf',
+  '/css/main.min.css?v=20261206-perf',
+  '/css/tech-theme.min.css?v=20261206-perf',
+  '/js/canvas-bg.min.js?v=20261206-perf',
+  '/js/animations.min.js?v=20261206-perf',
+  '/js/app.min.js?v=20261206-perf',
   '/manifest.json',
   '/assets/img/favicon.png',
   '/assets/img/tiagotech-symbol.png',
   '/assets/img/whatsapp.svg',
   '/assets/img/telegram.svg',
-  '/assets/img/T-Bot/TELEGRAM_thumb.webp',
+  '/assets/img/T-Bot/tbot-perfil_avatar.webp',
   '/assets/img/T-Bot/TELEGRAMBOT_avatar.webp',
   '/404.html'
 ];
@@ -106,7 +101,7 @@ self.addEventListener('fetch', (event) => {
             }
             return networkRes;
           })
-          .catch(() => cachedRes);
+          .catch(() => cachedRes || caches.match(req, { ignoreSearch: true }));
 
         return cachedRes || fetchPromise;
       })

@@ -12,10 +12,15 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
 
+  <!-- Preconnect & Google Fonts (Non-Blocking) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <!-- Core & Shared Styles -->
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/main.css?v=20261203-spacing">
-  <link rel="stylesheet" href="css/tech-theme.css?v=20261203-spacing">
+  <link rel="stylesheet" href="css/variables.min.css?v=20261206-perf">
+  <link rel="stylesheet" href="css/main.min.css?v=20261206-perf">
+  <link rel="stylesheet" href="css/tech-theme.min.css?v=20261206-perf">
 
   <style>
     .error-container {
@@ -35,9 +40,8 @@
       padding: var(--spacing-lg) var(--spacing-md);
       border-radius: var(--border-radius-md);
       border: 1px solid rgba(0, 132, 255, 0.35);
-      background: linear-gradient(180deg, rgba(10, 20, 36, 0.9) 0%, rgba(5, 8, 17, 0.95) 100%);
+      background: linear-gradient(180deg, rgba(10, 20, 36, 0.96) 0%, rgba(5, 8, 17, 0.98) 100%);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 132, 255, 0.2);
-      backdrop-filter: blur(16px);
     }
     .error-terminal-header {
       display: flex;
@@ -131,8 +135,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/canvas-bg.js"></script>
-  <script src="js/app.js?v=20261125-menu"></script>
+  <script src="js/canvas-bg.min.js?v=20261206-perf" defer></script>
+  <script src="js/app.min.js?v=20261206-perf" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const canvas = document.getElementById('bg-canvas');

@@ -32,14 +32,16 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#050811">
 
-  <!-- Preconnect Webfonts -->
+
+  <!-- Preconnect & Google Fonts (Non-Blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Core & Shared Styles -->
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/main.css?v=20261203-spacing">
-  <link rel="stylesheet" href="css/tech-theme.css?v=20261203-spacing">
+  <link rel="stylesheet" href="css/variables.min.css?v=20261206-perf">
+  <link rel="stylesheet" href="css/main.min.css?v=20261206-perf">
+  <link rel="stylesheet" href="css/tech-theme.min.css?v=20261206-perf">
 
   <style>
     /* ==================== PAGE LAYOUT ==================== */
@@ -133,7 +135,7 @@
       position: absolute;
       top: 16px;
       right: -14px;
-      background: rgba(10, 20, 36, 0.94);
+      background: rgba(10, 20, 36, 0.96);
       border: 1px solid rgba(34, 197, 94, 0.45);
       border-radius: var(--border-radius-sm);
       padding: 10px 16px;
@@ -141,8 +143,6 @@
       align-items: center;
       gap: 10px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 20px rgba(34, 197, 94, 0.22);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       z-index: 5;
     }
 
@@ -290,8 +290,7 @@
       margin-top: 44px;
       border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: var(--border-radius-md);
-      background: linear-gradient(135deg, rgba(0, 132, 255, 0.08) 0%, rgba(34, 197, 94, 0.06) 100%);
-      backdrop-filter: blur(12px);
+      background: linear-gradient(135deg, rgba(10, 22, 42, 0.94) 0%, rgba(10, 24, 34, 0.94) 100%);
     }
 
     .cta-banner h2 {
@@ -661,8 +660,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/canvas-bg.js"></script>
-  <script src="js/animations.js"></script>
-  <script src="js/app.js?v=20261125-menu"></script>
+  <script src="js/canvas-bg.min.js?v=20261206-perf" defer></script>
+  <script src="js/animations.min.js?v=20261206-perf" defer></script>
+  <script src="js/app.min.js?v=20261206-perf" defer></script>
 </body>
 </html>

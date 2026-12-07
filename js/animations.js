@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.head.appendChild(style);
 
   // ==================== 💻 INTERACTIVE TYPEWRITER EFFECT (TECH MODE) ====================
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const techTitleEl = document.getElementById('tech-typed-title');
   const techPhrases = [
     "Sistemas Web Hechos a tu Medida",
@@ -78,12 +79,14 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(runTypewriter, typingSpeed);
   }
 
-  // Initialise typewriter
-  runTypewriter();
+  // Initialise typewriter (omit continuous loop if user prefers reduced motion)
+  if (!prefersReducedMotion) {
+    runTypewriter();
+  }
 
   // Pausar efecto máquina de escribir si la pestaña está oculta
   document.addEventListener('visibilitychange', () => {
-    typewriterActive = !document.hidden;
+    typewriterActive = !document.hidden && !prefersReducedMotion;
     if (typewriterActive && techTitleEl) {
       runTypewriter();
     }
@@ -96,22 +99,35 @@ document.addEventListener('DOMContentLoaded', () => {
     '.glass-card, .system-card, .news-card, .game-card, .setup-card, .hud-box, .console-mockup, .skill-pill'
   );
 
-  // Mark all targets with reveal class
-  revealElements.forEach(el => el.classList.add('reveal'));
+  if (!prefersReducedMotion) {
+    const viewH = window.innerHeight || document.documentElement.clientHeight;
+    const deferredTargets = [];
 
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target); // Reveal only once for clean UX
+    revealElements.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      // Solo diferir elementos fuera del primer pantallazo para no retrasar el primer pintado (FCP/LCP)
+      if (rect.top >= viewH * 0.95) {
+        el.classList.add('reveal');
+        deferredTargets.push(el);
       }
     });
-  }, {
-    threshold: 0.01,
-    rootMargin: '140px 0px' // Pre-reveal 140px before entering screen for ultra-responsive feel
-  });
 
-  revealElements.forEach(el => revealObserver.observe(el));
+    if (deferredTargets.length > 0) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target); // Reveal only once for clean UX
+          }
+        });
+      }, {
+        threshold: 0.01,
+        rootMargin: '140px 0px' // Pre-reveal 140px before entering screen for ultra-responsive feel
+      });
+
+      deferredTargets.forEach(el => revealObserver.observe(el));
+    }
+  }
 
   // ==================== ✨ 3D TILT & HOLOGRAPHIC GLARE ENGINE ====================
   function init3DTiltCards() {

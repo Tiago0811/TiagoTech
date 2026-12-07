@@ -37,8 +37,35 @@ document.addEventListener('DOMContentLoaded', () => {
     let mouseX = -100, mouseY = -100;
     let ringX = -100, ringY = -100;
     let isInitialized = false;
+    let ringRafId = null;
+    let isRingActive = true;
 
-    // Seguimiento 1:1 inmediato en tiempo real mediante translate3d (Cero Reflow, 144 FPS)
+    // Seguimiento suave de la retícula orbital HUD (solo corre mientras el anillo alcanza al puntero)
+    function animateRing() {
+      if (!isRingActive) {
+        ringRafId = null;
+        return;
+      }
+
+      const dx = mouseX - ringX;
+      const dy = mouseY - ringY;
+
+      if (Math.abs(dx) < 0.15 && Math.abs(dy) < 0.15) {
+        ringX = mouseX;
+        ringY = mouseY;
+        cursorRing.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
+        ringRafId = null;
+        return;
+      }
+
+      ringX += dx * 0.22;
+      ringY += dy * 0.22;
+
+      cursorRing.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
+      ringRafId = requestAnimationFrame(animateRing);
+    }
+
+    // Seguimiento 1:1 inmediato en tiempo real mediante translate3d (Cero Reflow, 0% CPU en reposo)
     document.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
@@ -48,31 +75,23 @@ document.addEventListener('DOMContentLoaded', () => {
         ringY = mouseY;
         cursorDot.style.opacity = '1';
         cursorRing.style.opacity = '0.4';
+        cursorRing.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
         isInitialized = true;
       }
 
       cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+      if (!ringRafId && isRingActive) {
+        ringRafId = requestAnimationFrame(animateRing);
+      }
     }, { passive: true });
-
-    // Seguimiento suave de la retícula orbital HUD (Hardware-composited Lerp)
-    let ringRafId = null;
-    let isRingActive = true;
-    function animateRing() {
-      if (!isRingActive) return;
-      ringX += (mouseX - ringX) * 0.22;
-      ringY += (mouseY - ringY) * 0.22;
-
-      cursorRing.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
-
-      ringRafId = requestAnimationFrame(animateRing);
-    }
-    ringRafId = requestAnimationFrame(animateRing);
 
     // Pausa de renderizado cuando la pestaña está en segundo plano (Ahorro de batería y CPU)
     document.addEventListener('visibilitychange', () => {
       isRingActive = !document.hidden;
       if (isRingActive) {
-        if (!ringRafId) ringRafId = requestAnimationFrame(animateRing);
+        if (!ringRafId && isInitialized && (Math.abs(mouseX - ringX) >= 0.15 || Math.abs(mouseY - ringY) >= 0.15)) {
+          ringRafId = requestAnimationFrame(animateRing);
+        }
       } else if (ringRafId) {
         cancelAnimationFrame(ringRafId);
         ringRafId = null;

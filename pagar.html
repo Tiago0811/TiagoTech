@@ -10,7 +10,7 @@
 
   <meta property="og:title" content="Portal de Pagos & Recibos | TiagoTech">
   <meta property="og:description" content="Paga tu mensualidad en segundos y descarga tu Recibo Oficial en PDF con sello digital.">
-  <meta property="og:image" content="https://tiagotechapp.com/assets/img/og-banner.jpg">
+  <meta property="og:image" content="https://tiagotechapp.com/assets/img/LogoTiagoTech.jpeg">
   <meta property="og:url" content="https://tiagotechapp.com/pagar">
   <meta property="og:type" content="website">
 
@@ -18,13 +18,15 @@
   <meta name="theme-color" content="#0084FF">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
 
+
+  <!-- Preconnect & Google Fonts (Non-Blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/main.css?v=20261203-spacing">
-  <link rel="stylesheet" href="css/tech-theme.css?v=20261203-spacing">
+    <link rel="stylesheet" href="css/variables.min.css?v=20261206-perf">
+  <link rel="stylesheet" href="css/main.min.css?v=20261206-perf">
+  <link rel="stylesheet" href="css/tech-theme.min.css?v=20261206-perf">
 
   <style>
     body {
@@ -78,12 +80,11 @@
     }
 
     .pay-card {
-      background: rgba(13, 21, 38, 0.88);
+      background: rgba(13, 21, 38, 0.95);
       border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 18px;
       padding: 28px;
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(14px);
       margin-bottom: 22px;
     }
 
@@ -767,8 +768,8 @@
     </div>
   </div>
 
-  <script src="js/canvas-bg.js"></script>
-  <script src="js/app.js?v=20261125-menu"></script>
-  <script src="js/pagar.js?v=20261119-flex"></script>
+  <script src="js/canvas-bg.min.js?v=20261206-perf" defer></script>
+  <script src="js/app.min.js?v=20261206-perf" defer></script>
+  <script src="js/pagar.min.js?v=20261206-perf" defer></script>
 </body>
 </html>

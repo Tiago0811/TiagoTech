@@ -23,20 +23,27 @@ class CyberBackgroundEngine {
       active: false
     };
 
-    // Idle animation timer
+    // Idle animation timer & performance throttling
     this.idleTime = 0;
+    this.lastFrameTime = 0;
+    this.mouseIdleTimer = null;
     this.isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    this.prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Color palette from TiagoTech official brand
     this.colors = ['#0084FF', '#22C55E', '#38BDF8'];
-    this.particleCount = window.innerWidth < 768 ? 14 : 24;
+    this.particleCount = window.innerWidth < 768 ? 10 : 20;
 
     this.initAurora();
     if (this.canvas) {
       this.initCanvas();
     }
     this.setupEventListeners();
-    this.animate();
+    if (this.prefersReducedMotion) {
+      this.draw();
+    } else {
+      this.animate();
+    }
   }
 
   initAurora() {
@@ -84,7 +91,7 @@ class CyberBackgroundEngine {
     if (!this.canvas) return;
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
-    this.particleCount = window.innerWidth < 768 ? 14 : 24;
+    this.particleCount = window.innerWidth < 768 ? 10 : 20;
   }
 
   setupEventListeners() {
@@ -118,6 +125,10 @@ class CyberBackgroundEngine {
       this.mouse.targetX = e.clientX;
       this.mouse.targetY = e.clientY;
       this.mouse.active = true;
+      clearTimeout(this.mouseIdleTimer);
+      this.mouseIdleTimer = setTimeout(() => {
+        this.mouse.active = false;
+      }, 2000);
     }, { passive: true });
 
     window.addEventListener('mouseleave', () => {
@@ -214,14 +225,23 @@ class CyberBackgroundEngine {
     this.ctx.globalAlpha = 1;
   }
 
-  animate() {
-    if (!this.isRunning || this.isScrolling) {
+  animate(now = 0) {
+    if (!this.isRunning || this.isScrolling || this.prefersReducedMotion) {
       this.rafId = null;
       return;
     }
+
+    // Throttle background rendering to ~30 FPS when cursor is idle to save battery/GPU
+    const minInterval = this.mouse.active ? 0 : 32;
+    if (minInterval && (now - this.lastFrameTime) < minInterval) {
+      this.rafId = requestAnimationFrame((t) => this.animate(t));
+      return;
+    }
+    this.lastFrameTime = now;
+
     this.updateSpotlight();
     this.draw();
-    this.rafId = requestAnimationFrame(() => this.animate());
+    this.rafId = requestAnimationFrame((t) => this.animate(t));
   }
 }
 
