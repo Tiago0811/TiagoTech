@@ -3,7 +3,7 @@
  * Brinda carga ultra-rápida, aceleración en caché y funcionamiento offline para TiagoTech
  */
 
-const CACHE_NAME = 'tiagotech-v20261207-precios';
+const CACHE_NAME = 'tiagotech-v20261208-audit';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
