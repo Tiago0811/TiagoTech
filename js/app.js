@@ -907,9 +907,9 @@ document.addEventListener('DOMContentLoaded', () => {
             También puedes hablar directamente con <strong style="color: #38BDF8;">T-Bot por Telegram 24/7</strong> (<code style="color: #7DD3FC; font-size: 11px;">@tiagotech_tbot_bot</code>) o elegir un sistema abajo:
           </div>
         </div>
-        <a href="https://t.me/tiagotech_tbot_bot" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; padding: 9px 12px; font-size: 12px; width: 100%; box-sizing: border-box; background: linear-gradient(135deg, #2AABEE 0%, #0084FF 100%); color: #fff; border-radius: 8px; font-weight: 700; box-shadow: 0 4px 14px rgba(42, 171, 238, 0.35);">
-          <img src="assets/img/telegram.svg" alt="Telegram" style="width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.85); flex-shrink: 0;">
-          <span>Hablar con T-Bot en Telegram ↗</span>
+        <a href="https://t.me/tiagotech_tbot_bot" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none; padding: 9px 10px; font-size: 11.5px; line-height: 1.2; white-space: nowrap; width: 100%; box-sizing: border-box; background: linear-gradient(135deg, #2AABEE 0%, #0084FF 100%); color: #fff; border-radius: 8px; font-weight: 700; box-shadow: 0 4px 14px rgba(42, 171, 238, 0.35);">
+          <img src="assets/img/telegram.svg" alt="Telegram" style="width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.85); flex-shrink: 0;">
+          <span>Abrir T-Bot en Telegram ↗</span>
         </a>
       </div>` +
       getSystemsMenuHtml();
