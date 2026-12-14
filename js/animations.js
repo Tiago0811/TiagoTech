@@ -30,73 +30,15 @@ document.addEventListener('DOMContentLoaded', () => {
   `;
   document.head.appendChild(style);
 
-  // ==================== 💻 INTERACTIVE TYPEWRITER EFFECT (TECH MODE) ====================
+  // ==================== 💻 TITULAR HERO ESTABLE ====================
+  // Titular H1 estático de alta legibilidad para evitar saltos de altura (CLS) o pantalla en blanco "|"
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const techTitleEl = document.getElementById('tech-typed-title');
-  const techPhrases = [
-    "Sistemas Web Hechos a tu Medida",
-    "Soluciones para tu Local Comercial",
-    "Controla tu Inventario y Ventas",
-    "Sistemas Web 100% Personalizados"
-  ];
-  
-  let phraseIdx = 0;
-  let charIdx = 0;
-  let isDeleting = false;
-  let typewriterActive = true;
-  let typingSpeed = 100;
-
-  function runTypewriter() {
-    if (!techTitleEl || !typewriterActive) return;
-
-    const currentPhrase = techPhrases[phraseIdx];
-    
-    if (isDeleting) {
-      // Deleting character
-      techTitleEl.textContent = currentPhrase.substring(0, charIdx - 1);
-      charIdx--;
-      typingSpeed = 50; // Deletes faster
-    } else {
-      // Writing character
-      techTitleEl.textContent = currentPhrase.substring(0, charIdx + 1);
-      charIdx++;
-      typingSpeed = 120; // Natural typing delay
-    }
-
-    // Append cursor class
-    techTitleEl.classList.add('typewriter-cursor');
-
-    // Transitions
-    if (!isDeleting && charIdx === currentPhrase.length) {
-      isDeleting = true;
-      typingSpeed = 2000; // Pause at full phrase
-    } else if (isDeleting && charIdx === 0) {
-      isDeleting = false;
-      phraseIdx = (phraseIdx + 1) % techPhrases.length;
-      typingSpeed = 500; // Pause before typing next phrase
-    }
-
-    setTimeout(runTypewriter, typingSpeed);
-  }
-
-  // Initialise typewriter (omit continuous loop if user prefers reduced motion)
-  if (!prefersReducedMotion) {
-    runTypewriter();
-  }
-
-  // Pausar efecto máquina de escribir si la pestaña está oculta
-  document.addEventListener('visibilitychange', () => {
-    typewriterActive = !document.hidden && !prefersReducedMotion;
-    if (typewriterActive && techTitleEl) {
-      runTypewriter();
-    }
-  });
 
 
 
   // ==================== 👁️ SCROLL REVEALS (INTERSECTION OBSERVER) ====================
   const revealElements = document.querySelectorAll(
-    '.glass-card, .system-card, .news-card, .game-card, .setup-card, .hud-box, .console-mockup, .skill-pill'
+    '.glass-card:not(.system-card), .news-card, .game-card, .setup-card, .hud-box, .console-mockup, .skill-pill'
   );
 
   if (!prefersReducedMotion) {

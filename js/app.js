@@ -968,7 +968,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Show popup after 3 seconds only if not dismissed before
     const isDismissed = sessionStorage.getItem('wa_popup_dismissed');
 
-    if (!isDismissed) {
+    if (!isDismissed && window.innerWidth > 768) {
       setTimeout(() => {
         waPopup.classList.add('active');
 

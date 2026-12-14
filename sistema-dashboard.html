@@ -35,8 +35,8 @@
 
   <!-- Core & Shared Styles -->
   <link rel="stylesheet" href="css/variables.min.css?v=20261206-perf">
-  <link rel="stylesheet" href="css/main.min.css?v=20261206-perf">
-  <link rel="stylesheet" href="css/tech-theme.min.css?v=20261207-precios">
+  <link rel="stylesheet" href="css/main.min.css?v=20261214-ux">
+  <link rel="stylesheet" href="css/tech-theme.min.css?v=20261214-ux">
 
   <style>
     /* Dedicated Page Styles */
@@ -146,17 +146,23 @@
           </div>
         </div>
         <div class="system-hero-visual">
-          <div class="tbot-hero-card">
-            <picture>
-              <source srcset="assets/img/T-Bot/DASHBOARD.webp" type="image/webp">
-              <img src="assets/img/T-Bot/DASHBOARD.webp" alt="T-Bot Especialista en Dashboards y Analítica" width="800" height="1071" fetchpriority="high">
-            </picture>
-            <div class="tbot-hero-overlay"></div>
-            <div class="tbot-hero-badge">
-              <span><span class="status-dot"></span>T-Bot Data & Analytics</span>
-              <span style="font-size: 10.5px; color: var(--accent-secondary); font-weight: 700;">KPIs EN VIVO</span>
+          <a href="https://analytics.tiagotechapp.com/demo" target="_blank" rel="noopener noreferrer" class="ui-hero-frame" title="Abrir Demo real de TiagoTech Analytics en Vivo">
+            <div class="ui-frame-bar">
+              <div class="ui-frame-dots"><span></span><span></span><span></span></div>
+              <span class="ui-frame-url">analytics.tiagotechapp.com/demo</span>
+              <span class="ui-frame-live">KPIs EN VIVO</span>
             </div>
-          </div>
+            <div class="ui-frame-media">
+              <img src="assets/img/demos/dashboard-ui.webp" alt="Vista real de TiagoTech Analytics y Dashboards Ejecutivos" width="1200" height="750" fetchpriority="high">
+            </div>
+            <div class="ui-frame-footer">
+              <span class="ui-frame-caption">
+                <img src="assets/img/T-Bot/tbot-perfil_avatar.webp" alt="T-Bot" width="24" height="24">
+                Tablero P&amp;L, cascada y Pareto real
+              </span>
+              <span class="ui-frame-cta">Probar Demo &rarr;</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -427,7 +433,7 @@
       <div class="payment-methods-box">
         <div class="payment-methods-title">Métodos de Pago Aceptados</div>
         <div class="payment-badges-row">
-          <span class="payment-badge">🇻🇪 Pago Móvil (Bs)</span>
+          <span class="payment-badge">💳 Pago Móvil (Bs)</span>
           <span class="payment-badge">🟡 Binance Pay / USDT</span>
         </div>
       </div>
@@ -571,28 +577,19 @@
       </a>
     </div>
 
-    <!-- Botón circular flotante -->
-        <div class="floating-buttons-stack">
-      <!-- Botón Telegram (T-Bot 24/7) -->
-      <a href="https://t.me/tiagotech_tbot_bot" target="_blank" rel="noopener noreferrer" class="floating-tg-btn" aria-label="Hablar con T-Bot en Telegram" title="Hablar con T-Bot en Telegram (@tiagotech_tbot_bot)" style="padding:0;overflow:visible;">
-        <img src="assets/img/T-Bot/TELEGRAMBOT_avatar.webp" alt="T-Bot Telegram" class="floating-tg-avatar" style="width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;display:block!important;" width="56" height="56">
-        <span class="floating-tg-pulse"></span>
-        <span class="floating-channel-badge">BOT</span>
-        <span class="floating-channel-tooltip">T-Bot en Telegram 🤖</span>
-      </a>
-
-      <!-- Botón WhatsApp (Tiago) -->
+    <!-- Botón circular flotante de WhatsApp -->
+    <div class="floating-buttons-stack">
       <a href="https://wa.me/584247046941?text=%C2%A1Hola%20Tiago!%20Estoy%20viendo%20tu%20web%20y%20me%20gustar%C3%ADa%20consultar%20sobre%20un%20sistema%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" class="floating-wa-btn" id="wa-btn" aria-label="Chatear por WhatsApp" title="Chatear por WhatsApp">
-      <img src="assets/img/whatsapp.svg" alt="WhatsApp" width="30" height="30">
-      <span class="floating-wa-pulse"></span>
-      <span class="floating-wa-badge">1</span>
-    </a>
+        <img src="assets/img/whatsapp.svg" alt="WhatsApp" width="30" height="30">
+        <span class="floating-wa-pulse"></span>
+        <span class="floating-wa-badge">1</span>
+      </a>
     </div>
   </div>
 
   <!-- Scripts -->
   <script src="js/canvas-bg.min.js?v=20261206-perf" defer></script>
-  <script src="js/app.min.js?v=20261207-precios" defer></script>
+  <script src="js/app.min.js?v=20261214-ux" defer></script>
   
   <script>
     // Local script for form submissions and scroll effects inside sistema-dashboard.html

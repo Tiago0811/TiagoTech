@@ -310,8 +310,10 @@ header {
   left: 0;
   width: 100%;
   z-index: 1100;
-  background: rgba(6, 11, 20, 0.94);
-  border-bottom: 1px solid rgba(var(--accent-rgb), 0.16);
+  background: rgba(6, 11, 20, 0.98);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.18);
   transition: 
     background var(--transition-speed) var(--transition-ease),
     border-color var(--transition-speed) var(--transition-ease);
@@ -731,12 +733,12 @@ nav {
   }
 
   footer {
-    padding-bottom: 118px !important;
+    padding-bottom: 84px !important;
   }
 
   footer .container {
-    padding-left: 62px;
-    padding-right: 62px;
+    padding-left: 20px;
+    padding-right: 20px;
     justify-content: center !important;
     text-align: center;
   }
