@@ -818,7 +818,7 @@ document.addEventListener('DOMContentLoaded', () => {
           `<button type="button" class="chatbot-back-btn">📋 Ver lista de sistemas</button>` +
         `</div>`;
     } else if (clean.includes('hola') || clean.includes('buenas') || clean.includes('saludos') || clean.includes('que tal')) {
-      return `¡Hola! 👋 Es un placer saludarte. Soy el copiloto virtual inteligente de <strong>TiagoTech</strong>.<br><br>` +
+      return `¡Hola! 👋 Soy <strong>T-Bot</strong> de <strong>TiagoTech</strong>. También puedes hablar conmigo directo 24/7 por <a href="https://t.me/tiagotech_tbot_bot" target="_blank" rel="noopener noreferrer" style="color: #38BDF8; font-weight: 700; text-decoration: underline;">Telegram (@tiagotech_tbot_bot)</a>.<br><br>` +
         getSystemsMenuHtml();
     } else if (clean.includes('whatsapp') || clean.includes('contacto') || clean.includes('telefono') || clean.includes('tiago')) {
       return `Puedes hablar directamente con Tiago en WhatsApp para una asesoría personalizada:<br><br>` +
@@ -899,12 +899,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (chatbotPrompts) chatbotPrompts.innerHTML = '';
 
     const welcomeHtml = `
-      <div style="display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; background: rgba(0, 132, 255, 0.08); border: 1px solid rgba(0, 132, 255, 0.22); padding: 10px 12px; border-radius: 10px;">
-        <img src="assets/img/T-Bot/tbot-perfil_avatar.webp" alt="T-Bot" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid var(--accent-secondary); box-shadow: 0 0 10px rgba(34, 197, 94, 0.35); flex-shrink: 0;">
-        <div style="font-size: 12.5px; line-height: 1.5; color: #E2E8F0;">
-          ¡Hola! 👋 Soy <strong style="color: #fff;">T-Bot</strong>, el copiloto inteligente de <strong style="color: #FFFFFF;">Tiago<span style="color: var(--accent-secondary);">Tech</span></strong>.<br>
-          ¿Qué sistema necesitas para automatizar o multiplicar las ventas de tu negocio? Elige una opción:
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; background: rgba(42, 171, 238, 0.09); border: 1px solid rgba(42, 171, 238, 0.35); padding: 11px 12px; border-radius: 10px;">
+        <div style="display: flex; gap: 10px; align-items: flex-start;">
+          <img src="assets/img/T-Bot/tbot-perfil_avatar.webp" alt="T-Bot" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid var(--accent-secondary); box-shadow: 0 0 10px rgba(34, 197, 94, 0.35); flex-shrink: 0;">
+          <div style="font-size: 12.5px; line-height: 1.5; color: #E2E8F0;">
+            ¡Hola! 👋 Soy <strong style="color: #fff;">T-Bot</strong> de <strong style="color: #FFFFFF;">Tiago<span style="color: var(--accent-secondary);">Tech</span></strong>.<br>
+            También puedes hablar directamente con <strong style="color: #38BDF8;">T-Bot por Telegram 24/7</strong> (<code style="color: #7DD3FC; font-size: 11px;">@tiagotech_tbot_bot</code>) o elegir un sistema abajo:
+          </div>
         </div>
+        <a href="https://t.me/tiagotech_tbot_bot" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; padding: 9px 12px; font-size: 12px; width: 100%; box-sizing: border-box; background: linear-gradient(135deg, #2AABEE 0%, #0084FF 100%); color: #fff; border-radius: 8px; font-weight: 700; box-shadow: 0 4px 14px rgba(42, 171, 238, 0.35);">
+          <img src="assets/img/telegram.svg" alt="Telegram" style="width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.85); flex-shrink: 0;">
+          <span>Hablar con T-Bot en Telegram ↗</span>
+        </a>
       </div>` +
       getSystemsMenuHtml();
 
